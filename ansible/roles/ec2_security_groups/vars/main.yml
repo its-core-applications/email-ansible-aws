@@ -164,12 +164,9 @@ ec2_sg:
       - proto: tcp
         ports:
           - 3000 # sensu dashboard
+          - 4567 # sensu API
           - 8081 # sensu backend transport
         cidr_ip: "{{ ec2_sg_trusted_ips }}"
-      - proto: tcp
-        ports:
-          - 4567 # sensu API
-        cidr_ip: 0.0.0.0/0
 
   efs:
     vpc_id: "{{ ec2_subnets_public[ec2sg_profile].0.vpc_id }}"

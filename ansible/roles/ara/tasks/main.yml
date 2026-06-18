@@ -11,7 +11,7 @@
       vars:
         venv_name: ara_server
         venv_packages:
-          - ara[server] @ git+https://github.com/ansible-community/ara.git@41eeaa30461dcbc10caaf7e346a3eb059efd41d3
+          - "ara[server] @ git+https://codeberg.org/ansible-community/ara.git@df369307888363b8b978c269da5ab3a26b8763e1"
           - gunicorn
 
     - name: Install extra packages

@@ -3,8 +3,8 @@
     - incommon
   vars:
     cert_directory: /etc/pki/acme
-    acme_key: "{{ lookup('flowerysong.hvault.kv', 'certificate/certinext', errors='ignore').rsa_key }}"
-    cert_existing: "{{ lookup('flowerysong.hvault.kv', 'certificate/' ~ certificate, errors='ignore') }}"
+    acme_key: "{{ lookup('flowerysong.openbao.kv', 'certificate/certinext', errors='ignore').rsa_key }}"
+    cert_existing: "{{ lookup('flowerysong.openbao.kv', 'certificate/' ~ certificate, errors='ignore') }}"
     cert_subject_alt_names: "{{ [certificate] | union(certificate_sans | default([])) | map('regex_replace', '^', 'DNS:') }}"
   module_defaults:
     community.crypto.acme_certificate:
@@ -38,8 +38,8 @@
       no_log: true
 
     - name: Store account key
-      flowerysong.hvault.kv:
-        token: "{{ ansible_hvault_token }}"
+      flowerysong.openbao.kv:
+        token: "{{ ansible_openbao_token }}"
         key: certificate/certinext
         value:
           rsa_key: "{{ result.privatekey }}"
@@ -55,8 +55,8 @@
         acme_version: 2
         external_account_binding:
           alg: HS256
-          key: "{{ lookup('flowerysong.hvault.kv', 'acme/certinext').key }}"
-          kid: "{{ lookup('flowerysong.hvault.kv', 'acme/certinext').kid }}"
+          key: "{{ lookup('flowerysong.openbao.kv', 'acme/certinext').key }}"
+          kid: "{{ lookup('flowerysong.openbao.kv', 'acme/certinext').kid }}"
         contact:
           - mailto:letsencrypt@devnull.mail.umich.edu
       when: result is not skipped
@@ -90,7 +90,7 @@
         content: "{{ cert_existing[item ~ '_cert'] | default('') }}"
         mode: "0755"
       when:
-        - cert_existing[item ~ '_cert'] | default(false)
+        - cert_existing[item ~ '_cert'] | default('') | length > 0
         - (cert_existing[item ~ '_cert'] | community.crypto.x509_certificate_info).subject_alt_name | ansible.builtin.symmetric_difference(cert_subject_alt_names) | length == 0
       loop:
         - rsa
@@ -126,8 +126,8 @@
       delay: 10
 
     - name: Store new certificates for {{ certificate }}
-      flowerysong.hvault.kv:
-        token: "{{ ansible_hvault_token }}"
+      flowerysong.openbao.kv:
+        token: "{{ ansible_openbao_token }}"
         key: certificate/{{ certificate }}
         value: "{{ cert_existing | default({}, true) | combine({new_type ~ '_key': new_key, new_type ~ '_cert': new_cert}) }}"
       loop: "{{ result.results }}"

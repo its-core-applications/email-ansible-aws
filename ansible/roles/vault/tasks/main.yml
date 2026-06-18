@@ -8,15 +8,15 @@
         certificate: vault.{{ subd }}
         certificate_services: "{{ bootstrap | ternary([], ['vault']) }}"
 
-    - name: Install vault
+    - name: Install OpenBao
       ansible.builtin.dnf:
-        name: vault
+        name: openbao
         state: latest
 
-    - name: Configure vault server
+    - name: Configure OpenBao
       ansible.builtin.template:
-        dest: /etc/vault.hcl
-        src: vault.hcl.j2
+        dest: /etc/bao.hcl
+        src: bao.hcl.j2
         owner: root
         group: root
         mode: "0644"

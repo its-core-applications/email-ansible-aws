@@ -3,8 +3,8 @@
     - letsencrypt
   vars:
     cert_directory: /etc/pki/acme
-    acme_key: "{{ lookup('flowerysong.hvault.kv', 'certificate/letsencrypt', errors='ignore').rsa_key }}"
-    cert_existing: "{{ lookup('flowerysong.hvault.kv', 'certificate/' ~ certificate, errors='ignore') }}"
+    acme_key: "{{ lookup('flowerysong.openbao.kv', 'certificate/letsencrypt', errors='ignore').rsa_key }}"
+    cert_existing: "{{ lookup('flowerysong.openbao.kv', 'certificate/' ~ certificate, errors='ignore') }}"
     cert_subject_alt_names: "{{ [certificate] | union(certificate_sans | default([])) | map('regex_replace', '^', 'DNS:') }}"
   module_defaults:
     group/community.crypto.acme:
@@ -42,8 +42,8 @@
       no_log: true
 
     - name: Store account key
-      flowerysong.hvault.kv:
-        token: "{{ ansible_hvault_token }}"
+      flowerysong.openbao.kv:
+        token: "{{ ansible_openbao_token }}"
         key: certificate/letsencrypt
         value:
           rsa_key: "{{ result.privatekey }}"
@@ -98,7 +98,7 @@
 - tags:
     - certificate
   vars:
-    cert_data: "{{ lookup('flowerysong.hvault.kv', 'certificate/' ~ certificate) }}"
+    cert_data: "{{ lookup('flowerysong.openbao.kv', 'certificate/' ~ certificate) }}"
   block:
     - name: "{{ certificate }} : Get private key info"
       community.crypto.openssl_privatekey_info:
@@ -167,5 +167,5 @@
       ansible.builtin.systemd:
         name: "{{ item }}"
         state: restarted
-      when: "[result_key, result_cert] | select('changed')"
+      when: "[result_key, result_cert] | select('changed') | length > 0"
       loop: "{{ certificate_services | default([]) }}"

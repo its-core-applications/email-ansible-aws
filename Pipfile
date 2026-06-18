@@ -6,7 +6,7 @@ verify_ssl = true
 [dev-packages]
 
 [packages]
-ara = {git = "https://github.com/ansible-community/ara",ref = "41eeaa30461dcbc10caaf7e346a3eb059efd41d3"}
+ara = {git = "https://codeberg.org/ansible-community/ara",ref = "df369307888363b8b978c269da5ab3a26b8763e1"}
 awscli = "*"
 boto = "*"
 boto3 = "*"
