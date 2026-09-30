@@ -258,9 +258,9 @@
       tags: rspamd
       vars:
         build_name: rspamd
-        rpm: rspamd-4.1.5-1.el9.x86_64.rpm
+        rpm: rspamd-4.2.3-1.el9.x86_64.rpm
         rpm_url: https://rspamd.com/rpm-stable/centos-9/x86_64/{{ rpm }}
-        rpm_checksum: sha512:52930868afc61b9cad4e47f49e0340a38c030e07c7761db26f3bb921059c40165f57bae0ec6ae16e076a8fd414b2e7e2a14677ee4df620ad2f12f8e21664a735
+        rpm_checksum: sha512:169285021be0489e732e5215429402e032397d4af41d56ed4be55758c22a23fd78ecc47504d9b0482a177a3fb047813d5feeebab06f10532765e953c1b20d1e2
 
     - ansible.builtin.import_role:
         name: build_rpm_spec
