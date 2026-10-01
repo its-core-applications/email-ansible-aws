@@ -23,7 +23,7 @@
           - dbus-daemon   # provides dbus-run-session
           - dbus-devel
           - glib2-devel
-          - python3.12-devel
+          - python3.14-devel
         venv_packages:
           - boto3
           - dbus-python

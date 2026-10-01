@@ -13,9 +13,9 @@
           ansible.builtin.command:
             cmd: dnf config-manager --set-enabled codeready-builder-for-rhel-9-rhui-rpms
 
-        - name: Install Python 3.12
+        - name: Install modern Python
           ansible.builtin.dnf:
-            name: python3.12
+            name: python3.14
             state: latest
 
         # using import_role leaks ansible_python_interpreter, which is bad
