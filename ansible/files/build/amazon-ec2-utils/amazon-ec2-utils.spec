@@ -1,6 +1,6 @@
 Name:      amazon-ec2-utils
 Summary:   A set of tools for running in EC2
-Version:   2.2.0
+Version:   2.3.0
 Release:   1%{?dist}
 License:   MIT
 Group:     System Tools
@@ -75,56 +75,5 @@ rm -rf $RPM_BUILD_ROOT
 /etc/udev/rules.d/60-cdrom_id.rules
 
 %changelog
-
-* Thu Apr  6 2023 Noah Meyerhans <nmeyerha@amazon.com> - 2.1.0-1
-- Add --quiet option to ec2-metadata
-- Add --partition support to ec2-metadata
-
-* Fri Feb 11 2022 Noah Meyerhans <nmeyerha@amazon.com> 2.0.1-1
-- Don't lose NVME symlinks on udev change events
-
-* Thu Jan 20 2022 Noah Meyerhans <nmeyerha@amazon.com> 2.0-1
-- Update to 2.0
-- Update python dependencies to python3
-- Install udev rules to %{_udevrulesdir} rather than a hardcoded /etc/udev
-  location.
-- Install binaries to %{_sbindir} rather than hardcoded /sbin
-- Move ec2nvme-nsid to /usr/sbin rather than /usr/lib/udev
-- Drop ec2udev-vpcu and related udev rules
-- Fix an invalid substitution in 53-ec2-read-ahead-kb.rules
-- Drop the /opt/aws/bin/ec2-metadata symlink
-
-* Wed Nov 17 2021 Noah Meyerhans <nmeyerha@amazon.com> 1.3-5
-- Restrict NVME udev rules to "add" events
-
-* Wed Nov 17 2021 Hailey Mothershead <hailmo@amazon.com> 1.3-4
-- Add udev rule to increase read_ahead_kb when an NFS share is mounted
-
-* Wed Jul 14 2021 Sai Harsha <ssuryad@amazon.com> 1.3-3
-- Disable timeout on EBS volumes
-
-* Thu Oct 29 2020 Frederick Lefebvre <fredlef@amazon.com> 1.3-2
-- Add testing of python syntax to spec file
-
-* Mon May 18 2020 Suraj Jitindar Singh <surajjs@amazon.com> 1.3-1
-- Add udev rule to add by-path links for xen vbd devices
-
-* Tue Apr 28 2020 Frederick Lefebvre <fredlef@amazon.com> 1.3-1
-- Rename the project to amazon-ec2-utils
-- Add README file
-
-* Tue Feb 25 2020 Frederick Lefebvre <fredlef@amazon.com> 1.2-1
-- Fix output of multi-line fields
-
-* Wed Jan 15 2020 Frederick Lefebvre <fredlef@amazon.com> 1.1-1
-- Add IMDSv2 support
-
-* Tue Aug 27 2019 Anchal Agarwal <anchalag@amazon.com> 1.0-2
-- Add udev rule to define lower timeout for instance storage volumes
-
-* Wed Sep 22 2010 Nathan Blackham <blackham@amazon.com>
-- move to ec2-utils
-- add udev code for symlinking xvd* devices to sd*
-
-* Tue Sep 07 2010 Nathan Blackham <blackham@amazon.com>
-- initial packaging of script as an rpm
+* %(date "+%a %b %d %Y") (Automated RPM build) - %{version}-%{release}
+- See git log for actual changes.
