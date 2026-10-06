@@ -106,7 +106,7 @@
       vars:
         build_name: openarc
         build_repo: https://github.com/flowerysong/OpenARC.git
-        build_version: b6737383d3dbaeb7617738859f099c3090c4c2e2
+        build_version: a1a73eb2fcb9d0399d9ca031d1f4bf26a06a0308
         build_deps:
           - jansson-devel
           - libbsd-devel
