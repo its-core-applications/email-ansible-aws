@@ -78,7 +78,7 @@ warning = 0
 critical = 0
 unknown = 0
 
-for row in csv.DictReader(res.text.splitlines()[3:-1]):
+for row in csv.DictReader([x for x in res.text.splitlines() if not x.startswith('#')]):
     total += int(row['_value'])
     if row['agg_status'] == '0':
         ok = int(row['_value'])

@@ -219,9 +219,9 @@
       tags: influxdb
       vars:
         build_name: influxdb
-        rpm: influxdb-1.8.10.x86_64.rpm
+        rpm: influxdb-1.13.1.x86_64.rpm
         rpm_url: https://repos.influxdata.com/rhel/9/x86_64/stable/{{ rpm }}
-        rpm_checksum: sha512:beb7cef44d664951cd7b271571341238a64ebd137aac8a085828e5931952e17656f179381f765ac6cb59549dc65e8d1db7c3c56ae0258d8d49e2e255b04e86b4
+        rpm_checksum: sha512:36e0b129827ac0db7c0977bb45ba34825d90385e7549d2c4ff5800d21b666cfc234f47e0edbf058b31b561799f1f231cec913a6985cf71ba5e59035d1f98ec13
 
     - tags:
         - okta
