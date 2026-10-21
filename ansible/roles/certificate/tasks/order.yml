@@ -5,7 +5,7 @@
       community.crypto.openssl_privatekey_pipe:
         type: "{{ cert_type | upper }}"
         size: "{{ omit if cert_type == 'ecc' else 4096 }}"
-        curve: "{{ 'secp256r1' if cert_type == 'ecc' else omit }}"
+        curve: "{{ 'secp384r1' if cert_type == 'ecc' else omit }}"
       register: key_result
       no_log: true
 
