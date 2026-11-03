@@ -24,6 +24,7 @@
         - local.d/groups.conf
         - local.d/logging.inc
         - local.d/multimap.conf
+        - local.d/options.inc
         - local.d/phishing.conf
         - local.d/rbl.conf
         - local.d/spf.conf
