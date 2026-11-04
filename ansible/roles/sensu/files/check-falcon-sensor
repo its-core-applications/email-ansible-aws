@@ -1,0 +1,30 @@
+#!/usr/local/venv/sensu/bin/python3
+
+import subprocess
+import sys
+import time
+
+ts = int(time.time())
+
+res = subprocess.check_output(['pidstat', '-H', '-h', '-G', 'falcon-sensor', '5', '1'], text=True)
+
+fields = None
+vals = None
+for l in res.splitlines():
+    if l.startswith('#'):
+        fields = l.split()[1:]
+    elif fields:
+        vals = l.split()
+        break
+
+if vals:
+    cooked = dict(zip(fields, vals))
+    field_map = {
+        '%usr': 'percent_user',
+        '%system': 'percent_system',
+        '%guest': 'percent_guest',
+        '%CPU': 'percent_cpu',
+    }
+
+    for k, v in field_map.items():
+        print(f'falcon_sensor.{v} {cooked[k]} {ts}')

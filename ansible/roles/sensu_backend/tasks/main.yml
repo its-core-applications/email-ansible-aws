@@ -469,6 +469,20 @@
           fatigue_check/occurrences: 5
         <<: *sensu_auth
 
+    - name: Monitor falcon-sensor
+      sensu.sensu_go.check:
+        name: falcon-sensor
+        command: check-falcon-sensor
+        interval: 60
+        publish: true
+        subscriptions:
+          - Class_mx
+          - Class_egress
+        handlers:
+          - default
+        output_metric_format: graphite_plaintext
+        <<: *sensu_auth
+
     - name: Monitor Vault
       sensu.sensu_go.check:
         name: vault-seal

@@ -65,6 +65,7 @@
       loop:
         - check-aggregate
         - check-disks
+        - check-falcon-sensor
         - check-load
         - check-process
         - check-redis
