@@ -20,7 +20,7 @@
             groups_claim: edumember_ismemberof
             bound_claims:
               edumember_ismemberof: "{{ okta_group_readonly }}"
-            allowed_redirect_uris: "https://vault.x.mail.umich.edu/ui/vault/auth/okta/oidc/callback"
+            allowed_redirect_uris: "https://vault.{{ subd }}/ui/vault/auth/okta/oidc/callback"
             oidc_scopes:
               - profile
 
