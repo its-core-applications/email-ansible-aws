@@ -2,7 +2,7 @@
   environment:
     VAULT_ADDR: "{{ lookup('env', 'VAULT_ADDR') }}"
   tasks:
-    - when: "'vault' in aws_layout[aws_status][aws_profile].services"
+    - when: "'vault' in aws_layout[aws_status][aws_profile_ec2].services"
       become: false
       block:
         - name: mount auth/okta/
