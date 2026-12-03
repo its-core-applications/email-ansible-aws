@@ -209,10 +209,10 @@
       tags: openbao
       vars:
         build_name: openbao
-        build_version: 2.6.4
+        build_version: 2.6.6
         rpm: openbao_{{ build_version }}_linux_amd64.rpm
         rpm_url: https://github.com/openbao/openbao/releases/download/v{{ build_version }}/{{ rpm }}
-        rpm_checksum: sha256:d20b6d9b4b0c8e6cb158fea2b989f95c26f1894bea8d8909a0aa78fd09092649
+        rpm_checksum: sha256:43ea575eabea43ebee1e7539433903b563c29f1834ca85797f256c35a72bf4e3
 
     - ansible.builtin.import_role:
         name: build_rpm_prebuilt
